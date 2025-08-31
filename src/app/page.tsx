@@ -1,23 +1,29 @@
 'use client'
 
+import { fetchPopularMovies } from '@/services/movieService'
 import { Button } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 
 export default function Home() {
-  const { data, isLoading } = useQuery({
-    queryKey: ['test'],
-    queryFn: async () => {
-      return 'Hello from React Query!'
-    },
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['movies'],
+    queryFn: fetchPopularMovies,
   })
+  if (isLoading) return <p className="text-gray-500">Loading movies...</p>
+  if (error instanceof Error) return <p>Error: {error.message}</p>
 
   return (
     <div className="p-6">
-      <Button variant="contained" color="primary">
-        MUI Button
-      </Button>
+      <h1 className="text-xl font-bold mb-4">Popular Movies</h1>
+      <Button variant="contained">MUI Test Button</Button>
 
-      {isLoading ? <p className="text-gray-500">Loading...</p> : <p className="mt-4">{data}</p>}
+      <ul className="mt-4 space-y-2">
+        {data.results.slice(0, 5).map((movie: any) => (
+          <li key={movie.id} className="p-2 border rounded-md">
+            {movie.title}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
