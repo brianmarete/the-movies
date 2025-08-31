@@ -11,3 +11,8 @@ export async function searchMovies(query: string) {
   })
   return response.data
 }
+
+export async function fetchMovieDetails(id: string) {
+  const response = await tmdbApiClient.get(`/movie/${id}`)
+  return response.data
+}
