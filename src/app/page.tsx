@@ -1,6 +1,7 @@
 'use client'
 
 import MovieGrid from '@/components/MovieGrid'
+import MovieGridSkeleton from '@/components/MovieGridSkeleton'
 import { fetchPopularMovies } from '@/services/movieService'
 import { useQuery } from '@tanstack/react-query'
 import { useSession, signIn, signOut } from 'next-auth/react'
@@ -17,7 +18,6 @@ export default function Home() {
     return <button onClick={() => signIn('github')}>Sign in with GitHub</button>
   }
 
-  if (isLoading) return <p className="text-gray-500">Loading movies...</p>
   if (error instanceof Error) return <p>Error: {error.message}</p>
 
   return (
@@ -28,7 +28,7 @@ export default function Home() {
       </div>
       <h1 className="text-xl font-bold mb-4">Popular Movies</h1>
 
-      <MovieGrid movies={data.results} />
+      {isLoading ? <MovieGridSkeleton count={8} /> : <MovieGrid movies={data.results} />}
     </div>
   )
 }
