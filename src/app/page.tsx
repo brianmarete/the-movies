@@ -1,7 +1,7 @@
 'use client'
 
+import MovieGrid from '@/components/MovieGrid'
 import { fetchPopularMovies } from '@/services/movieService'
-import { Button } from '@mui/material'
 import { useQuery } from '@tanstack/react-query'
 
 export default function Home() {
@@ -15,15 +15,8 @@ export default function Home() {
   return (
     <div className="p-6">
       <h1 className="text-xl font-bold mb-4">Popular Movies</h1>
-      <Button variant="contained">MUI Test Button</Button>
 
-      <ul className="mt-4 space-y-2">
-        {data.results.slice(0, 5).map((movie: any) => (
-          <li key={movie.id} className="p-2 border rounded-md">
-            {movie.title}
-          </li>
-        ))}
-      </ul>
+      <MovieGrid movies={data.results} />
     </div>
   )
 }
